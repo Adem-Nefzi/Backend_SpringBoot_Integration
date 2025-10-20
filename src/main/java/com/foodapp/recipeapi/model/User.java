@@ -36,4 +36,10 @@ public class User {
 
     private LocalDateTime lastLogin;
     private LocalDateTime lastLogout;
+
+    private LocalDateTime deletedAt;
+
+    public boolean isDeleted() {
+        return deletedAt != null;
+    }
 }
