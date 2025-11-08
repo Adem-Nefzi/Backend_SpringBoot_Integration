@@ -66,4 +66,10 @@ public interface UserRepository extends MongoRepository<User, String> {
      */
     @Query("{ 'username': ?0 }")
     Optional<User> findByUsernameIncludingDeleted(String username);
+
+    /**
+     * Find by Firebase UID (non-deleted)
+     */
+    @Query("{ 'firebaseUid': ?0, 'deletedAt': null }")
+    Optional<User> findByFirebaseUid(String firebaseUid);
 }

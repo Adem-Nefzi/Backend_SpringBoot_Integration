@@ -24,6 +24,10 @@ public class User {
     @Indexed(unique = true)
     private String email;
 
+    // Firebase UID when user authenticates with Firebase (optional)
+    @Indexed(unique = true, sparse = true)
+    private String firebaseUid;
+
     private String password; // Will be hashed
 
     private String role = "USER"; // USER or ADMIN

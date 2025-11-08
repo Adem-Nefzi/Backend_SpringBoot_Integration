@@ -33,7 +33,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // Public routes
-                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/test").permitAll()
+                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/firebase", "/api/auth/test").permitAll()
 
                         // Profile routes - require authentication
                         .requestMatchers("/api/profile/**").authenticated()  // 👈 NEW

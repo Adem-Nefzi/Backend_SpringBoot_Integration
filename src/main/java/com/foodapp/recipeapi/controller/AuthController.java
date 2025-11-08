@@ -4,7 +4,9 @@ import com.foodapp.recipeapi.dto.AuthResponse;
 import com.foodapp.recipeapi.dto.ErrorResponse;
 import com.foodapp.recipeapi.dto.LoginRequest;
 import com.foodapp.recipeapi.dto.RegisterRequest;
+import com.foodapp.recipeapi.dto.FirebaseLoginRequest;
 import com.foodapp.recipeapi.security.JwtUtil;
+import com.foodapp.recipeapi.service.FirebaseAuthService;
 import com.foodapp.recipeapi.service.UserService;
 import io.jsonwebtoken.Claims;
 import jakarta.validation.Valid;
@@ -26,6 +28,7 @@ public class AuthController {
 
     private final UserService userService;
     private final JwtUtil jwtUtil;
+    private final FirebaseAuthService firebaseAuthService;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
@@ -87,6 +90,18 @@ public class AuthController {
             return ResponseEntity
                     .status(HttpStatus.BAD_REQUEST)
                     .body(new ErrorResponse("Logout failed", e.getMessage()));
+        }
+    }
+
+    @PostMapping("/firebase")
+    public ResponseEntity<?> firebaseLogin(@Valid @RequestBody FirebaseLoginRequest request) {
+        try {
+            AuthResponse response = firebaseAuthService.authenticateWithFirebase(request.getIdToken());
+            return ResponseEntity.ok(response);
+        } catch (RuntimeException e) {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .body(new ErrorResponse(e.getMessage(), "Firebase login failed"));
         }
     }
 }
